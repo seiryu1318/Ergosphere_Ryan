@@ -4175,6 +4175,9 @@
       #edgeRefresh.is-refreshing svg { animation: edge-refresh-spin .8s linear infinite; }
       @keyframes edge-refresh-spin { to { transform: rotate(calc(var(--pull-angle, 0deg) + 360deg)); } }
     }
+    body.mode-mobile .mobile-menu-list .mobile-category-link[data-project="admission-5-simple"].has-work-change {
+      box-shadow: inset 0 0 0 1px rgba(116,202,255,.20), 0 0 9px rgba(82,189,255,.16);
+    }
   </style>
 </head>
 <body class="locked mode-pc">
@@ -4342,6 +4345,7 @@
               <h2>수시 결과</h2>
               <ul>
                 <li><a class="category-project-link" href="https://seiryu1318.github.io/5admission_Ryan/" target="_blank" rel="noopener noreferrer" data-project="admission-5" data-qa="desktop-project-link">수시모집 입시결과(5등급)</a></li>
+                <li><a class="category-project-link" href="https://seiryu1318.github.io/5admission_Ryan_simple/" target="_blank" rel="noopener noreferrer" data-project="admission-5-simple" data-qa="desktop-project-link">수시모집 입시결과(5등급 심플)</a></li>
               </ul>
             </section>
             <section class="category-column" data-category-column="interview">
@@ -4447,6 +4451,7 @@
             </summary>
             <div class="mobile-category-panel" data-qa="mobile-category-panel">
               <a class="mobile-category-link" href="https://seiryu1318.github.io/5admission_RyanM/" target="_blank" rel="noopener noreferrer" data-project="admission-5" data-qa="mobile-project-link"><span><strong>수시모집 입시결과(5등급)</strong></span></a>
+              <a class="mobile-category-link" href="https://seiryu1318.github.io/5admission_RyanM_simple/" target="_blank" rel="noopener noreferrer" data-project="admission-5-simple" data-qa="mobile-project-link"><span><strong>수시모집 입시결과(5등급 심플)</strong></span></a>
             </div>
           </details>
           <details class="mobile-menu-category" data-category="interview">
@@ -4733,7 +4738,7 @@
 
       if ("serviceWorker" in navigator && supportsPwaInstall) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./service-worker.js?v=20261204-01", {
+          navigator.serviceWorker.register("./service-worker.js?v=20261204-02", {
             scope: "./",
             updateViaCache: "none"
           }).then((registration) => registration.update()).catch(() => {});
@@ -5598,6 +5603,6 @@
       syncScrollControl();
     })();
   </script>
-  <script src="./project-dots.js?v=20261204-01" defer></script>
+  <script src="./project-dots.js?v=20261204-02" defer></script>
 </body>
 </html>
