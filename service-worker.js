@@ -1,11 +1,12 @@
 const CACHE_PREFIX = "ryan-admission-portal-";
-const CACHE_NAME = "ryan-admission-portal-20261204-02";
+const CACHE_NAME = "ryan-admission-portal-20261215-01";
 const SCOPE_URL = new URL(self.registration.scope);
 const INDEX_URL = new URL("./index.html", SCOPE_URL);
 const APP_SHELL = [
   "./index.html",
-  "./project-dots.js?v=20261204-02",
+  "./project-dots.js?v=20261215-01",
   "./project-updates.json",
+  "./assets/winter-a58b22218e.webp",
   "./manifest.webmanifest",
   "./og-preview-20260827-05.jpg",
   "./icons/icon-192.png",
