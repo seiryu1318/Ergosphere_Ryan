@@ -48,9 +48,9 @@
         const badge = document.createElement("span");
         badge.className = "project-new-label";
         badge.textContent = "New";
-        const host = element.matches(".mobile-category-link") ? element.querySelector("strong")
-          : element.querySelector(".password-primary") || element;
-        host.append(badge);
+        const title = element.querySelector("h3, strong");
+        if (title) title.after(badge);
+        else (element.querySelector(".password-primary") || element).append(badge);
       }
     } else {
       element.querySelectorAll(".project-shine, .project-new-label").forEach(node => node.remove());
@@ -75,7 +75,6 @@
       const trigger = section.matches("details") ? section.querySelector("summary")
         : document.querySelector('.category-trigger[data-category="' + section.dataset.categoryColumn + '"]');
       decorate(trigger, fresh, updated);
-      decorate(section.querySelector("h2"), false, updated);
     });
     clearTimeout(expiryTimer);
     if (Number.isFinite(nextExpiry)) expiryTimer = setTimeout(render, nextExpiry - now);
