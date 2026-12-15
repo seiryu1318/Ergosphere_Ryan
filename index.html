@@ -31,7 +31,7 @@
   <meta name="twitter:title" content="진학 인사이트">
   <meta name="twitter:description" content="입시 정보와 진학 도구를 한곳에서 확인하세요.">
   <meta name="twitter:image" content="https://seiryu1318.github.io/Ergosphere_Ryan/og-preview-20260827-05.jpg">
-  <title>라이언의 대입 포털 ver.20261215 - 02</title>
+  <title>라이언의 대입 포털 ver.20261215 - 03</title>
   <script>
     const tabletViewKey = "ryan-portal-tablet-view";
     const manualViewKey = "ryan-portal-manual-view";
@@ -2842,66 +2842,85 @@
       overflow: hidden auto;
       scrollbar-width: none;
       overscroll-behavior: contain;
-      border-top: 1px solid rgba(255,255,255,.16);
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      color: #fff;
-      background: linear-gradient(180deg, rgba(24,21,19,.95), rgba(24,19,16,.98));
-      box-shadow: 0 -26px 68px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.055);
+      border: 0;
+      border-radius: 20px 20px 0 0;
+      color: #f2f8ff;
+      background:
+        radial-gradient(ellipse at 70% 115%, #3e748d40, transparent 62%),
+        linear-gradient(162deg, #132f45fa, #0d2336fb 58%, #0c2436f9);
+      box-shadow: 0 -16px 52px #0514243d;
+      -webkit-backdrop-filter: blur(14px) saturate(115%);
+      backdrop-filter: blur(14px) saturate(115%);
       opacity: 0;
       visibility: hidden;
-      transition: opacity .22s ease, visibility 0s linear .22s;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .24s cubic-bezier(.2,.75,.24,1), visibility 0s linear .24s;
       pointer-events: none;
     }
     body.mode-pc .bottom-nav.is-mega-open .category-mega {
       opacity: 1;
       visibility: visible;
+      transform: none;
       transition-delay: 0s;
       pointer-events: auto;
     }
     .category-mega::-webkit-scrollbar { display: none; }
+    .menu-horizon {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: min(46%, 108px);
+      pointer-events: none;
+    }
     .category-columns {
+      position: relative;
       display: grid;
       grid-template-columns: var(--category-tracks);
-      gap: 0;
       min-width: 0;
     }
     .category-column {
       min-width: 0;
-      container-type: inline-size;
-      padding: 6px 0;
-      border: 1px solid transparent;
-      border-inline-end-color: rgba(226,245,255,.1);
-      border-radius: 11px;
-      background: rgba(255,255,255,.012);
-      box-shadow: none;
-      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+      padding: 8px 0;
+      background: linear-gradient(90deg, #bbdef008, transparent 20%);
     }
     .category-column.is-active {
-      border-color: transparent;
-      border-inline-end-color: rgba(226,245,255,.1);
       background:
-        radial-gradient(circle at 50% 0, rgba(137,197,248,.18), transparent 60%),
-        linear-gradient(145deg, rgba(28,62,91,.72), rgba(13,27,39,.58));
-      box-shadow: inset 0 1px rgba(226,241,255,.13), 0 8px 22px rgba(0,0,0,.2);
-      transform: none;
+        radial-gradient(ellipse 105% 44% at 50% 110%, #80dfff40, transparent 95%),
+        linear-gradient(180deg, #396c8e55, #2c7bb265);
+    }
+    /* Adjacent lists share the height of the longest title at each position. */
+    @supports (grid-template-rows: subgrid) {
+      .category-column {
+        display: grid;
+        grid-row: span var(--category-depth, 1);
+        grid-template-rows: subgrid;
+      }
+      .category-column ul {
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+      }
     }
     .category-column ul {
       display: grid;
-      gap: 2px;
+      gap: 0;
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    .category-column li { min-width: 0; container-type: inline-size; }
     body.mode-pc .bottom-nav .category-project-link {
       position: relative;
       display: block;
       width: 100%;
       min-width: 0;
       min-height: 34px;
-      padding: 7px 5px 7px 16px;
+      align-content: start;
+      padding: 5px 5px 5px 16px;
       border: 0;
-      border-radius: 7px;
-      color: rgba(255,250,244,.9);
+      border-radius: 10px;
+      color: #edf6ff;
+      white-space: normal;
+      text-wrap: balance;
+      overflow-wrap: break-word;
       background: transparent;
       box-shadow: none;
       font-family: inherit;
@@ -2911,15 +2930,15 @@
       letter-spacing: -.02em;
       text-align: left;
       word-break: keep-all;
-      transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+      transition: color .18s ease, background-color .18s ease;
     }
+    body.mode-pc .bottom-nav button.category-project-link { display: grid; }
     body.mode-pc .bottom-nav .category-project-link:hover,
     body.mode-pc .bottom-nav .category-project-link:focus-visible {
       color: #fff;
-      border-color: transparent;
-      background: linear-gradient(90deg, rgba(54,116,169,.7), rgba(24,56,83,.82));
-      box-shadow: inset 0 1px rgba(235,247,255,.18), inset 0 -1px rgba(4,18,31,.42), 0 5px 13px rgba(0,0,0,.22);
-      transform: translateY(-1px);
+      background: linear-gradient(112deg, #367eafeb, #265f88cf);
+      box-shadow: 0 4px 13px #06162722;
+      transform: none;
     }
     body.mode-pc .bottom-nav .category-project-link:focus-visible {
       outline: 2px solid rgba(226,242,255,.88);
@@ -3477,27 +3496,6 @@
       background: linear-gradient(145deg, rgba(173,126,57,.7), rgba(83,61,31,.78));
       box-shadow: inset 0 -3px rgba(255,219,150,.9), inset 0 1px rgba(255,255,255,.18);
     }
-    .category-mega {
-      background: linear-gradient(180deg, rgba(7,28,44,.94), rgba(4,18,30,.98));
-      backdrop-filter: blur(22px) saturate(130%);
-      -webkit-backdrop-filter: blur(22px) saturate(130%);
-    }
-    .category-column { border-radius: 0; background: rgba(255,255,255,.025); }
-    .category-column.is-active {
-      background: linear-gradient(145deg, rgba(48,126,181,.56), rgba(8,41,65,.62));
-      box-shadow: inset 0 1px rgba(228,245,255,.16), 0 12px 30px rgba(0,0,0,.24);
-    }
-    body.mode-pc .bottom-nav .category-project-link {
-      border-radius: 0;
-      white-space: normal;
-      text-wrap: balance;
-      overflow-wrap: break-word;
-    }
-    body.mode-pc .bottom-nav .category-project-link:hover,
-    body.mode-pc .bottom-nav .category-project-link:focus-visible {
-      background: linear-gradient(90deg, rgba(71,161,221,.76), rgba(18,73,111,.85));
-    }
-
     /* Recent revisions use red dots for 15 days. */
     .category-trigger.has-work-change::before,
     body.mode-pc .bottom-nav .category-project-link.has-work-change::before,
@@ -3522,7 +3520,7 @@
     body.mode-pc .bottom-nav .category-project-link.has-work-change::before {
       position: absolute;
       inset-inline-start: 4px;
-      top: calc(7px + .725em);
+      top: calc(5px + .725em);
       margin: 0;
       transform: translateY(-50%);
     }
@@ -3816,107 +3814,129 @@
       max-width: 920px;
       padding-inline: max(env(safe-area-inset-left, 0px), clamp(12px, 3.5vw, 30px)) max(env(safe-area-inset-right, 0px), clamp(12px, 3.5vw, 30px));
     }
+    /* Winter menu. The disclosure rows use the same tap area at either width. */
     body.mode-mobile .mobile-menu-list {
-      --menu-radius: 18px;
+      --menu-radius: 17px;
       --menu-pad: clamp(16px, 4.3vw, 22px);
-      --symbol-size: 22px;
+      --symbol-size: 26px;
       --symbol-gap: 13px;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
-      gap: clamp(8px, 1.6vw, 14px);
+      gap: clamp(9px, 1.5vw, 13px);
       align-items: start;
     }
     body.mode-mobile .mobile-menu-list .mobile-menu-item {
-      min-height: clamp(60px, 9vw, 72px);
+      min-height: clamp(60px, 8vw, 68px);
       padding: 12px var(--menu-pad);
-      gap: clamp(8px, 2vw, 12px);
+      gap: var(--symbol-gap);
       border: 0;
       border-radius: var(--menu-radius);
-      box-shadow: none;
-      color: #f5f9fa;
-      background: radial-gradient(ellipse at 104% 0, #72a69e38, transparent 62%), linear-gradient(110deg, #122c3bed, #1c3949f5 65%, #284952eb);
+      box-shadow: 0 5px 15px #0a172425;
+      color: #f8fbff;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
     }
+    .mobile-menu-category[data-category="common"]     { --ice: 126 220 255; }
+    .mobile-menu-category[data-category="documents"]  { --ice: 169 195 255; }
+    .mobile-menu-category[data-category="early"]      { --ice: 255 207 139; }
+    .mobile-menu-category[data-category="interview"]  { --ice: 255 175 166; }
+    .mobile-menu-category[data-category="regular"]    { --ice: 139 194 255; }
+    .mobile-menu-category[data-category="medical"]    { --ice: 113 234 208; }
+    .mobile-menu-category[data-category="legacy"]     { --ice: 202 187 255; }
+    .mobile-menu-category[data-category="references"] { --ice: 147 221 227; }
     body.mode-mobile .mobile-menu-list .mobile-category-toggle {
-      grid-template-columns: var(--symbol-size) minmax(0, 1fr) 22px;
-      column-gap: var(--symbol-gap);
-      background: radial-gradient(ellipse at 95% -15%, #a4d4e22b, transparent 62%), linear-gradient(115deg,#0e2637f5,#163849f1 70%,#214357ef);
+      --accent: rgb(var(--ice));
+      grid-template-columns: var(--symbol-size) minmax(0, 1fr) 18px;
+      background:
+        radial-gradient(ellipse 115px 95px at 7% -4%, rgb(var(--ice) / .17), transparent 83%),
+        radial-gradient(ellipse 60% 170% at 97% 135%, rgb(var(--ice) / .21), transparent 81%),
+        linear-gradient(120deg, #152f43f5, #102539ef 55%, #183446ed);
     }
     .category-symbol {
       width: var(--symbol-size);
       height: var(--symbol-size);
-      stroke: #bfdee8;
-      fill: none;
-      stroke-width: 1.7;
+      color: var(--accent, #d3edff);
+      stroke: currentColor;
+      stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
+      fill: none;
     }
+    .category-symbol .tint { fill: currentColor; fill-opacity: .22; }
+    .category-symbol .solid { fill: currentColor; stroke: none; }
     body.mode-mobile .mobile-menu-list .mobile-menu-copy strong {
-      font-weight: 780;
       font-size: clamp(17px, 4.55vw, 20px);
+      font-weight: 760;
       letter-spacing: -.035em;
     }
     body.mode-mobile .mobile-menu-list .mobile-category-chevron {
-      background: #daefff12;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+      width: 18px;
+      height: 22px;
+      background: none;
+      color: #d6e8f3;
+      border-radius: 0;
       justify-self: end;
-    }
-    body.mode-mobile .mobile-menu-category[open] .category-symbol {
-      stroke: #fff3cf;
-    }
-    body.mode-mobile .mobile-menu-list .mobile-menu-number {
-      width: auto; height: auto;
-      color: #aac7c9;
-      font: 600 13px/1 var(--font);
-      font-variant-numeric: tabular-nums;
+      transition: transform .22s ease;
     }
     body.mode-mobile .mobile-menu-list .mobile-category-chevron::before {
       content: "";
-      width: 7px; height: 7px;
-      border: solid #d1e6eb;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
       border-width: 0 2px 2px 0;
       transform: translateY(-2px) rotate(45deg);
     }
     body.mode-mobile .mobile-menu-list .mobile-menu-category[open] > .mobile-category-toggle {
       border-radius: var(--menu-radius) var(--menu-radius) 0 0;
-      background: radial-gradient(ellipse at top left,#6fb7c342,transparent 60%),linear-gradient(108deg,#215873,#255970 55%,#2a565f);
+      background:
+        radial-gradient(ellipse 60% 170% at 0 0, rgb(var(--ice) / .21), transparent 87%),
+        linear-gradient(110deg, #193e55, #22455d 60%, #325569);
       box-shadow: none;
     }
-    body.mode-mobile .mobile-menu-list details[open] .mobile-category-chevron::before {
-      transform: translateY(2px) rotate(225deg);
+    body.mode-mobile .mobile-menu-category[open] .mobile-category-chevron {
+      color: var(--accent);
+      transform: rotate(180deg);
     }
     body.mode-mobile .mobile-menu-list .mobile-category-panel {
       margin: 0;
-      padding: 5px 0 7px;
+      padding: 3px 0 6px;
       gap: 0;
       border: 0;
       border-radius: 0 0 var(--menu-radius) var(--menu-radius);
-      background: linear-gradient(125deg, #132e40fa, #0a2130f7);
-      box-shadow: none;
+      background: linear-gradient(112deg, #142d41fa, #0b1e2df7);
+      box-shadow: 0 9px 18px #091a2c22;
+      overflow: hidden;
     }
     body.mode-mobile .mobile-menu-list .mobile-category-link {
+      --link-inset: 12px;
+      --link-leading: clamp(16px, 3.9vw, 18px) * 1.4;
       grid-template-columns: minmax(0, 1fr) 16px;
-      gap: 9px;
-      min-height: 49px;
-      padding: 10px var(--menu-pad) 10px calc(var(--menu-pad) + var(--symbol-size) + var(--symbol-gap));
+      align-items: start;
+      gap: 10px;
+      min-height: max(48px, calc(var(--paired-height, 0px) + 2 * var(--link-inset)));
+      padding: var(--link-inset) var(--menu-pad) var(--link-inset) calc(var(--menu-pad) + 20px);
       border: 0;
       border-radius: 0;
       background: transparent;
       box-shadow: none;
+      text-align: start;
     }
     body.mode-mobile .mobile-menu-list .mobile-category-link strong {
       font-size: clamp(16px, 3.9vw, 18px);
-      font-weight: 680;
-      color: #edf6fa;
+      font-weight: 650;
+      color: #f0f6fc;
       line-height: 1.4;
+      text-wrap: balance;
     }
     body.mode-mobile .mobile-menu-list .mobile-category-link:is(:active,:focus-visible) {
       background: #95d8ff1c;
     }
+    body.mode-mobile .mobile-menu-list .mobile-category-link::after {
+      margin-top: calc((var(--link-leading) - 16px) / 2);
+    }
     body.mode-mobile .mobile-menu-list .mobile-hub-link {
-      grid-template-columns: minmax(0, 1fr) 16px;
-      padding-inline: var(--menu-pad);
-      background: radial-gradient(ellipse at 105% 0, #a6c6a14d, transparent 65%), linear-gradient(106deg, #153c46f5, #22524ff2);
+      grid-template-columns: minmax(0, 1fr) 18px;
+      background: radial-gradient(ellipse 60% 170% at 78% 125%, #8bcdbf88, transparent),
+        linear-gradient(110deg, #103440, #16494d 55%, #347572);
     }
     body.mode-mobile .mobile-hub-link .mobile-menu-head {
       flex-direction: row;
@@ -3924,47 +3944,90 @@
       gap: var(--symbol-gap);
       margin: 0;
     }
-    .mobile-hub-icon { width: 25px; height: 25px; flex: none; color: #c0e6d6; }
+    .mobile-hub-icon { width: var(--symbol-size); height: var(--symbol-size); flex: none; color: #c0f0df; }
     body.mode-mobile .mobile-menu-list :is(a, [data-interview-access])::after {
       content: "";
       width: 16px; height: 16px;
       justify-self: end;
-      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23b4d4d7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15 15 5M6 5h9v9'/%3E%3C/svg%3E");
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23c1dce6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15 15 5M6 5h9v9'/%3E%3C/svg%3E");
     }
+    body.mode-mobile .mobile-menu-list .mobile-hub-link::after { width: 19px; height: 19px; }
     body.mode-mobile .mobile-menu-list .mobile-help-launch {
-      background: radial-gradient(ellipse at 2% 0, #faf4dc 0, transparent 62%), linear-gradient(108deg, #d3e8e2, #b5d9d8 67%, #99c6ca);
-      color: #173948;
+      background: radial-gradient(ellipse at 0 0, #fff7df, transparent 62%), linear-gradient(105deg, #f0f5f0, #d7e9ee 65%, #b2d0e2);
+      color: #12354b;
     }
     body.mode-mobile .mobile-help-launch .help-label { gap: var(--symbol-gap); }
-    body.mode-mobile .mobile-help-launch .help-symbol { width:22px; height:22px; background: #204956; color: #eef9f1; }
-    body.mode-mobile .mobile-help-launch .mobile-help-arrow { color: #254c58; }
+    body.mode-mobile .mobile-help-launch .help-symbol {
+      width: var(--symbol-size); height: var(--symbol-size);
+      background: #204961; color: #fff;
+    }
+    body.mode-mobile .mobile-help-launch .mobile-help-arrow { width: 21px; height: 21px; color: inherit; }
+    .menu-landscape {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      right: 0; bottom: 0;
+      width: min(58%, 242px);
+      height: 100%;
+      color: #417095;
+    }
+    .mobile-hub-link .menu-landscape { width: min(38%, 172px); color: #0b343d; }
+    body.mode-mobile #mobileUpdates { margin-top: clamp(14px, 2.6vw, 20px); }
     body.mode-mobile #mobileUpdates > summary {
-      display: flex; align-items: center;
-      width: 100%; min-height: 56px; padding: 8px clamp(14px, 3.5vw, 22px);
-      border-radius: 16px;
-      background: linear-gradient(108deg, #40382fee, #52483aef 70%, #655a49eb);
-      color: #fff0cf;
+      display: flex;
+      position: relative;
+      isolation: isolate;
+      align-items: center;
+      overflow: hidden;
+      width: 100%;
+      min-height: clamp(54px, 8vw, 62px);
+      padding: 6px clamp(16px, 4.3vw, 22px);
+      border-radius: 17px;
+      background: linear-gradient(110deg, #fff0d7f7, #f4dfbdf5 64%, #e0bd8ded);
+      color: #48321f;
+      box-shadow: 0 5px 15px #0a17241e;
     }
+    #mobileUpdates .menu-landscape { color: #9c6a37; }
     body.mode-mobile #mobileUpdates .mobile-section-title {
-      width: 100%; margin: 0; padding: 0; justify-content: space-between;
-      color: inherit; background: transparent; font-size: clamp(18px, 4.5vw, 22px);
+      display: flex;
+      align-items: center;
+      width: 100%; margin: 0; padding: 0;
+      gap: 13px;
+      color: inherit; background: transparent; font-size: clamp(17px, 4.55vw, 20px);
+      font-weight: 770;
+      letter-spacing: -.035em;
     }
+    .mobile-history-icon { width: 26px; height: 26px; }
+    body.mode-mobile #mobileUpdates .mobile-section-title::after {
+      margin-left: auto; margin-right: 4px;
+      border-width: 0 2px 2px 0;
+      border-style: solid;
+      border-color: currentColor;
+      width: 8px; height: 8px;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    body.mode-mobile #mobileUpdates[open] .mobile-section-title::after { transform: translateY(2px) rotate(225deg); }
     body.mode-mobile #mobileUpdates[open] .mobile-roadmap-list { margin-top: 8px; gap: 8px; }
     body.mode-mobile #mobileUpdates .mobile-roadmap-item {
       border: none;
-      border-radius: var(--menu-radius, 16px);
+      border-radius: 16px;
       box-shadow: none;
       padding: 15px 18px;
     }
-    body.mode-mobile :is(.mobile-menu-list a,.mobile-menu-list summary,#mobileHelpLaunch,#mobileUpdates > summary):focus-visible {
+    body.mode-mobile :is(.mobile-menu-list a,.mobile-menu-list summary,.mobile-category-link,#mobileHelpLaunch,#mobileUpdates > summary):focus-visible {
       outline: 3px solid #ffdfa6; outline-offset: 2px;
     }
+    body.mode-mobile .mobile-menu-list .mobile-category-link:focus-visible { outline-offset: -3px; }
     @media (hover: hover) and (pointer: fine) {
-      body.mode-mobile .mobile-menu-list :is(.mobile-menu-item,.mobile-category-link):hover { filter: brightness(1.12); }
+      body.mode-mobile .mobile-menu-list :is(.mobile-menu-item,.mobile-category-link):hover,
+      body.mode-mobile #mobileUpdates > summary:hover { filter: brightness(1.1); }
     }
     body.mode-mobile .mobile-menu-list :is(.mobile-menu-item,.mobile-category-link):active { filter: brightness(1.15); }
     body.mode-mobile .mobile-menu-item.mobile-category-toggle .mobile-menu-head { margin: 0; }
     body.mode-mobile .mobile-menu-list .has-work-change strong::after { vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) {
+      body.mode-mobile .mobile-menu-list :is(.mobile-menu-item,.mobile-category-chevron) { transition: none; }
+    }
     @media(max-width:760px) {
       body.mode-pc .bottom-nav { grid-template-columns: 1fr 1.35fr 1.15fr; }
       body.mode-pc .bottom-nav .nav-fixed[data-project] { grid-column: 2; }
@@ -3976,7 +4039,7 @@
       background: #cce7ef; color: #204659; border-radius: 50%; font: 700 .88em/1 system-ui;
     }
     body.mode-pc .bottom-nav .help-launch { padding-inline: 3px; }
-    body.mode-mobile .mobile-help-launch .help-label { justify-content: flex-start; font-size: clamp(20px, 5vw, 24px); }
+    body.mode-mobile .mobile-help-launch .help-label { justify-content: flex-start; }
     .help-launch, .category-trigger { text-rendering: inherit; }
     body.mode-pc .bottom-nav {
       --category-tracks: repeat(8, minmax(0, 1fr));
@@ -4042,7 +4105,7 @@
     .category-reference-link > span[aria-hidden] {
       position: absolute;
       inset-inline-end: 5px;
-      top: 7px;
+      top: 5px;
       color: #abd4e7;
       font-size: 11px;
       line-height: 20px;
@@ -4278,8 +4341,8 @@
     }
     body.mode-mobile .mobile-menu-list .mobile-category-link.has-work-change strong::after {
       position: absolute;
-      left: calc(var(--menu-pad) + (var(--symbol-size) - var(--change-dot)) / 2);
-      top: calc(50% - var(--change-dot) / 2);
+      left: var(--menu-pad);
+      top: calc(var(--link-inset) + (var(--link-leading) - var(--change-dot)) / 2);
       margin: 0;
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -4323,7 +4386,7 @@
         <img src="data:image/jpeg;base64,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" alt="라이언 캐릭터">
         <span class="brand-copy">
           <strong>라이언의 대입 포털</strong>
-          <span>ver.20261215 - 02</span>
+          <span>ver.20261215 - 03</span>
         </span>
       </a>
       <div class="header-actions">
@@ -4439,6 +4502,33 @@
           <button class="category-trigger" id="category-references" type="button" data-category="references" data-qa="desktop-category-trigger" aria-expanded="false" aria-controls="desktopCategoryMega">참고 사이트</button>
         </div>
         <section class="category-mega" id="desktopCategoryMega" aria-hidden="true" inert data-qa="desktop-category-popover">
+          <svg class="menu-horizon" viewBox="0 0 1400 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="ridge-fir" d="m0 0-3 11 1-1-3 8 2-1-4 10 3-2-5 12 4-1-6 12h22L5 36l4 1-5-12 3 2-4-10 2 1-3-8 1 1Z"/>
+              <g id="ridge-grove">
+                <use href="#ridge-fir" transform="translate(0 24) scale(.6)"/>
+                <use href="#ridge-fir" transform="translate(12 14) scale(.78)"/>
+                <use href="#ridge-fir" transform="translate(23 23) scale(.65)"/>
+                <use href="#ridge-fir" transform="translate(38 0) scale(1.1)"/>
+                <use href="#ridge-fir" transform="translate(54 12) scale(.85)"/>
+                <use href="#ridge-fir" transform="translate(67 24) scale(.57)"/>
+              </g>
+            </defs>
+            <path fill="#9ac8df" opacity=".10" d="M0 21 65 49 103 39 157 66 219 51 245 64 288 56 379 84 429 53 441 51 460 32 479 39 495 44 521 33 528 33 542 21 561 32 580 52 630 48 693 64 733 40 755 32 830 62 891 37 954 55 1002 27 1020 20 1044 30 1057 23 1072 10 1096 18 1112 31 1180 62 1225 47 1282 61 1362 20 1400 31V110H0Z"/>
+            <path fill="#e3f6ff" opacity=".14" d="M396 74l33-21 12-2 19-19 35 12-29-4 9 10-23-7-11 13-7-1Zm106-31 19-10h7l14-12 19 11 18 20-19-11-13-7 7 11-17-14Zm482-4 18-12 18-7 24 10 13-7 15-13 24 8 16 13 14 5-26-5-24-9 11 14-19-15-24 14-23-7Z"/>
+            <path fill="#77abc6" opacity=".14" d="M0 66 53 55 173 87 207 75 255 89 342 54 395 66 459 60 545 81 620 54 691 74 806 42 845 56 872 49 945 74 1001 63 1118 89 1184 61 1210 70 1297 41 1345 63 1400 45V110H0Z"/>
+            <g fill="#061929" opacity=".52">
+              <path d="M0 72Q70 57 152 83T388 85Q560 58 708 95Q830 75 965 84T1192 81Q1287 53 1400 75V110H0Z"/>
+              <use href="#ridge-grove" transform="translate(2 39) scale(.96)"/>
+              <use href="#ridge-grove" transform="translate(105 62) scale(-.52 .52)"/>
+              <use href="#ridge-grove" transform="translate(427 60) scale(.55)"/>
+              <use href="#ridge-grove" transform="translate(472 46) scale(.88)"/>
+              <use href="#ridge-grove" transform="translate(594 66) scale(-.54 .54)"/>
+              <use href="#ridge-grove" transform="translate(942 63) scale(.57)"/>
+              <use href="#ridge-grove" transform="translate(1164 44) scale(-1 1)"/>
+              <use href="#ridge-grove" transform="translate(1154 54) scale(.70)"/>
+            </g>
+          </svg>
           <div class="category-columns">
             <section class="category-column" data-category-column="common" aria-labelledby="category-common">
               <ul>
@@ -4515,12 +4605,47 @@
       </section>
 
       <section class="mobile-section mobile-menu-section">
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <path id="menu-pine" d="M0 0-3 10-1 9-5 17-2 16-7 25-2 24-8 34H8L2 24 7 25 2 16 5 17 1 9 3 10Z"/>
+            <symbol id="menu-alpine" viewBox="0 0 230 76" preserveAspectRatio="none">
+              <path fill="currentColor" opacity=".16" d="M0 76L38 56 51 58 97 29 134 53 180 16 205 35 230 24V76Z"/>
+              <path fill="currentColor" opacity=".29" d="M14 76L66 59 79 48 90 51 134 17 163 43 177 38 209 59 230 47V76Z"/>
+              <path fill="#fff" opacity=".7" d="M103 41L134 17 155 36 139 29 146 40 127 30 115 39 118 33Z"/>
+              <path fill="currentColor" opacity=".25" d="M84 76L132 53 149 55 182 37 230 59V76Z"/>
+              <g fill="currentColor" opacity=".55">
+                <use href="#menu-pine" transform="translate(125 59) scale(.58)"/>
+                <use href="#menu-pine" transform="translate(137 50) scale(.83)"/>
+                <use href="#menu-pine" transform="translate(148 56) scale(.66)"/>
+                <use href="#menu-pine" transform="translate(161 35) scale(1.26)"/>
+                <use href="#menu-pine" transform="translate(177 45) scale(1.02)"/>
+                <use href="#menu-pine" transform="translate(189 55) scale(.7)"/>
+                <use href="#menu-pine" transform="translate(221 50) scale(.85)"/>
+              </g>
+              <path fill="currentColor" opacity=".32" d="M102 76Q145 61 172 66T230 59V76Z"/>
+            </symbol>
+            <symbol id="menu-forest" viewBox="0 0 174 72" preserveAspectRatio="none">
+              <g fill="#f7ffeb" opacity=".76"><circle cx="65" cy="23" r="1.5"/><circle cx="116" cy="14" r="1"/><circle cx="20" cy="37" r="1"/><circle cx="44" cy="46" r="1.4"/><circle cx="139" cy="19" r="1.55"/></g>
+              <path fill="#d2efe4" opacity=".16" d="M0 72Q44 60 73 39T174 28V72Z"/>
+              <g fill="currentColor" opacity=".52">
+                <use href="#menu-pine" transform="translate(54 45) scale(.8)"/>
+                <use href="#menu-pine" transform="translate(68 36) scale(1.1)"/>
+                <use href="#menu-pine" transform="translate(91 14) scale(1.8)"/>
+                <use href="#menu-pine" transform="translate(114 29) scale(1.3)"/>
+                <use href="#menu-pine" transform="translate(130 49) scale(.7)"/>
+              </g>
+              <path fill="currentColor" opacity=".52" d="M15 72Q77 77 111 60T174 53V72Z"/>
+            </symbol>
+          </defs>
+        </svg>
         <nav class="mobile-menu-list" aria-label="입시 자료 바로가기">
           <button class="mobile-menu-item mobile-help-launch help-launch" id="mobileHelpLaunch" type="button" aria-haspopup="dialog" aria-controls="helpModal">
             <span class="mobile-menu-copy"><strong class="help-label"><span class="help-symbol" aria-hidden="true">?</span>사용 방법</strong></span>
-            <span class="mobile-help-arrow" aria-hidden="true">→</span>
+            <svg class="mobile-help-arrow" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            <svg class="menu-landscape" aria-hidden="true"><use href="#menu-alpine"/></svg>
           </button>
           <a class="mobile-menu-item mobile-hub-link requires-password password-overlay-host" href="https://padlet.com/seiryu1318/admission-insight-hub-3vmodlyqo1xu1x7f" target="_blank" rel="noopener noreferrer" data-project="ai-hub" data-qa="ai-hub" aria-describedby="mobileHubPasswordHint">
+            <svg class="menu-landscape" aria-hidden="true"><use href="#menu-forest"/></svg>
             <span class="mobile-menu-copy password-primary"><span class="mobile-menu-head">
               <svg class="mobile-hub-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="16" rx="3" fill="currentColor" opacity=".4"/><rect x="8" y="2" width="14" height="16" rx="3" fill="currentColor"/><path d="M12 7h6m-6 4h4" stroke="#214f50" stroke-width="1.7" stroke-linecap="round"/></svg>
               <strong>AI-HUB 입시 Padlet</strong>
@@ -4529,7 +4654,7 @@
           </a>
           <details class="mobile-menu-category" data-category="common">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4L16 8Z"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3" class="tint"/><path class="solid" d="m17.8 6.2-3.5 8.1-8.1 3.5 3.5-8.1Z"/><circle cx="12" cy="12" r="1.25" fill="#214359" stroke="none"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>입시 도구</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4541,7 +4666,7 @@
           </details>
           <details class="mobile-menu-category" data-category="documents">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M8 12h7M8 16h5"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path class="tint" d="M4.8 4.5A2.5 2.5 0 0 1 7.3 2h7L20 7.7v11.8a2.5 2.5 0 0 1-2.5 2.5H7.3a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M14 2v6h6M8.5 12h7M8.5 16h4.7"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>학생부 준비</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4554,7 +4679,7 @@
           </details>
           <details class="mobile-menu-category" data-category="early">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M8 15v-4m5 4V5m5 10V8"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><rect class="solid" x="2" y="12" width="4.6" height="9" rx="1.4" opacity=".6"/><rect class="solid" x="9.7" y="7" width="4.6" height="14" rx="1.4" opacity=".78"/><rect class="solid" x="17.4" y="3" width="4.6" height="18" rx="1.4"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>수시 결과</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4565,7 +4690,7 @@
           </details>
           <details class="mobile-menu-category" data-category="interview">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><rect class="tint" x="8.5" y="2" width="7" height="12.5" rx="3.5"/><path d="M4.8 10.8a7.2 7.2 0 0 0 14.4 0M12 18v4m-3.5 0h7"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>면접 준비</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4580,7 +4705,7 @@
           </details>
           <details class="mobile-menu-category" data-category="regular">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M7 14l4-5 4 3 6-8m-5 0h5v5"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path class="solid" opacity=".23" d="M2 17 9 10l4 3.5L22 4v16H2Z"/><path d="m2 17 7-7 4 3.5L22 4m-6.3 0H22v6.3"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>정시 자료</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4591,7 +4716,7 @@
           </details>
           <details class="mobile-menu-category" data-category="medical">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4H4v5a5 5 0 0 0 10 0V4h-3M9 14v2a5 5 0 0 0 10 0v-3"/><circle cx="19" cy="10.5" r="2.5"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4v5a5 5 0 0 0 10 0V3h-3M9 13v3.5a5 5 0 0 0 10 0v-4"/><circle class="tint" cx="19" cy="10" r="2.6"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>의약학</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4601,7 +4726,7 @@
           </details>
           <details class="mobile-menu-category" data-category="legacy">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8m-10 5h6"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><path class="tint" d="M4.5 8v10.7A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3V8Z"/><rect x="2.5" y="3" width="19" height="5" rx="1.6"/><path d="M9.5 12.5h5"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>9등급 자료</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4612,7 +4737,7 @@
           </details>
           <details class="mobile-menu-category" data-category="references">
             <summary class="mobile-menu-item mobile-category-toggle" data-qa="mobile-category-trigger" tabindex="0">
-              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+              <svg class="category-symbol" aria-hidden="true" viewBox="0 0 24 24"><circle class="tint" cx="12" cy="12" r="9.4"/><path d="M3 12h18M12 2.6c-5.4 4.5-5.4 14.3 0 18.8M12 2.6c5.4 4.5 5.4 14.3 0 18.8"/></svg>
               <span class="mobile-menu-copy"><span class="mobile-menu-head"><strong>참고 사이트</strong></span></span>
               <span class="mobile-category-chevron" aria-hidden="true"></span>
             </summary>
@@ -4628,7 +4753,13 @@
       </section>
 
       <details class="mobile-section" id="mobileUpdates">
-        <summary><h2 class="mobile-section-title" id="mobileRoadmapTitle">업데이트 내역</h2></summary>
+        <summary>
+          <svg class="menu-landscape" aria-hidden="true"><use href="#menu-alpine"/></svg>
+          <h2 class="mobile-section-title" id="mobileRoadmapTitle">
+            <svg class="mobile-history-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 4v5h5M3.2 8.8a9 9 0 1 1 .4 7.5M12 7v5l3.5 2.5"/></svg>
+            업데이트 내역
+          </h2>
+        </summary>
         <ol class="mobile-roadmap-list">
           <li class="mobile-roadmap-item" data-project="record-writing"><span><strong>(교사용) 서류 작성에 대한 제언</strong><small>2026.12.15</small></span></li>
           <li class="mobile-roadmap-item" data-project="admission-5"><span><strong>수시모집 입시결과(5등급) ver.32</strong><small>2026.12.14</small></span></li>
@@ -4848,7 +4979,7 @@
 
       if ("serviceWorker" in navigator && supportsPwaInstall) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./service-worker.js?v=20261215-02", {
+          navigator.serviceWorker.register("./service-worker.js?v=20261215-03", {
             scope: "./",
             updateViaCache: "none"
           }).then((registration) => registration.update()).catch(() => {});
@@ -5343,6 +5474,13 @@
       const categoryLauncher = categoryDock?.querySelector(".category-launcher");
       const categoryTriggers = [...document.querySelectorAll(".category-trigger")];
       const categoryColumns = [...document.querySelectorAll("[data-category-column]")];
+      const categoryDepth = Math.max(1, ...categoryColumns.map(column => column.querySelector("ul").childElementCount));
+      categoryMega.style.setProperty("--category-depth", categoryDepth);
+      categoryColumns.forEach((column, index) => {
+        column.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse" && !pinnedCategoryTrigger) openCategory(categoryTriggers[index]);
+        });
+      });
 
       function setActiveCategory(category) {
         categoryColumns.forEach((column) => {
@@ -5482,6 +5620,39 @@
         syncExpanded();
         details.addEventListener("toggle", syncExpanded);
       });
+
+      // Equalize only matching items in adjacent open panels. Observe the text,
+      // not the adjusted rows, so wrapping, fonts and badge expiry can shrink them too.
+      const menuList = document.querySelector(".mobile-menu-list");
+      if (menuList && "ResizeObserver" in window) {
+        const groups = [...menuList.querySelectorAll(".mobile-menu-category")];
+        const rows = groups.map(group => [...group.querySelectorAll(".mobile-category-link")]);
+        const sizes = new WeakMap();
+        function alignMenuRows() {
+          if (!body.classList.contains("mode-mobile")) return;
+          const paired = groups.length > 1 && groups[0].offsetLeft !== groups[1].offsetLeft;
+          rows.forEach((links, index) => {
+            const other = index % 2 ? index - 1 : index + 1;
+            const match = paired && groups[index].open && groups[other]?.open;
+            links.forEach((link, pos) => {
+              const peer = match && rows[other][pos];
+              const height = peer && Math.max(sizes.get(link.firstElementChild) || 0, sizes.get(peer.firstElementChild) || 0);
+              const value = height ? Math.ceil(height) + "px" : "";
+              if (link.style.getPropertyValue("--paired-height") !== value) {
+                link.style.setProperty("--paired-height", value);
+              }
+            });
+          });
+        }
+        const rowObserver = new ResizeObserver(entries => {
+          for (const entry of entries) sizes.set(entry.target, entry.contentRect.height);
+          alignMenuRows();
+        });
+        // Closing the shorter column does not always resize the containing grid.
+        menuList.addEventListener("toggle", alignMenuRows, true);
+        rowObserver.observe(menuList);
+        rows.flat().forEach(link => rowObserver.observe(link.firstElementChild));
+      }
 
       const passwordOverlayHosts = [...document.querySelectorAll(".password-overlay-host")];
       let mobilePasswordHintTimer = 0;
@@ -5715,6 +5886,6 @@
       syncScrollControl();
     })();
   </script>
-  <script src="./project-dots.js?v=20261215-02" defer></script>
+  <script src="./project-dots.js?v=20261215-03" defer></script>
 </body>
 </html>
